@@ -22,6 +22,10 @@ Horon 数据的读取与修改统一通过这个入口。大批量操作统一�
 - **每次新会话（包括上下文压缩之后）**，先运行 `login`，在线离线都要运行。它输出本说明书的路径、挂了系统保留 Tag `boot` 的节点全文和最近修改的节点。修改启动清单用 `add/delete <节点> tag boot`。
 - **在线与离线**：对话上下文中出现 Hook 注入的 Horon 启动广播，就是在线接入。这条广播在对话上下文里，不在 CLI 的终端输出里。在线时会感知对话与工具事件、送达通知、执行工具门禁。没有这条广播就是离线：仍可读写节点、构建电路、手动更新电位，只是没有事件感知和门禁。
 
+## 记忆审计技能
+
+审视事实准确性、重复内容、相互冲突的判断、检索入口或节点拆分时，先读 `horon-memory-audit`。它会按问题路由到五个专项流程：`horon-memory-audit-belief-duel`、`horon-memory-audit-dead-data-purge`、`horon-memory-audit-discoverability`、`horon-memory-audit-node-decomposition` 和 `horon-memory-audit-pattern-extraction`。这些技能与本目录一起维护在 Horon 仓库的 `.agents/skills/` 下。
+
 # 1. 概念怎样承载记忆与状态
 
 一个节点承担一个可复用的概念：它可以是组织相关知识的联想枢纽，也可以是参与电路的可操作状态。例如，一个项目节点可以汇集项目目的、相关知识、执行路线和成果入口；一个状态节点可以表达某项工作是否达到判定标准。

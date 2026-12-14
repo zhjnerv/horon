@@ -98,7 +98,20 @@ pi 也不读上面的钩子配置，而是加载 TypeScript 扩展，扩展随�
 
 ## 3. 装上说明书（skill）
 
-`<HORON_DIR>/.agents/skills/horon-cli/` 是 Horon 的日常使用说明书（`SKILL.md`），`horon-circuit/` 讲的是怎么搭传感器、电路与工具守卫，`horon-plugin/` 讲的是怎么写 Tag 插件。把它们复制或链接到你的 skill 目录（例如 Claude Code 的 `~/.claude/skills/`）。不确定目录在哪，就查你自己的文档。
+`<HORON_DIR>/.agents/skills/` 保存 Horon 使用手册和技能。可将需要的目录链接到客户端技能目录（例如 Claude Code 的 `~/.claude/skills/`）。若使用个人 fork，将克隆地址替换成 `https://github.com/zhjnerv/horon.git`，并可链接六个 `horon-memory-audit*` 技能。
+
+Codex、Claude Code、Antigravity 等支持 Agent Skills 的客户端可共用同一 checkout 中的技能目录。例如：
+
+```bash
+ln -s "<HORON_DIR>/.agents/skills/horon-memory-audit" "<SKILLS_DIR>/horon-memory-audit"
+ln -s "<HORON_DIR>/.agents/skills/horon-memory-audit-belief-duel" "<SKILLS_DIR>/horon-memory-audit-belief-duel"
+ln -s "<HORON_DIR>/.agents/skills/horon-memory-audit-dead-data-purge" "<SKILLS_DIR>/horon-memory-audit-dead-data-purge"
+ln -s "<HORON_DIR>/.agents/skills/horon-memory-audit-discoverability" "<SKILLS_DIR>/horon-memory-audit-discoverability"
+ln -s "<HORON_DIR>/.agents/skills/horon-memory-audit-node-decomposition" "<SKILLS_DIR>/horon-memory-audit-node-decomposition"
+ln -s "<HORON_DIR>/.agents/skills/horon-memory-audit-pattern-extraction" "<SKILLS_DIR>/horon-memory-audit-pattern-extraction"
+```
+
+`<SKILLS_DIR>` 是对应客户端读取技能的目录。确认方式是检查链接目标指向 `<HORON_DIR>/.agents/skills/` 下的 `SKILL.md`。
 
 然后在你的全局说明文件（`CLAUDE.md`、`AGENTS.md` 或同类文件）里加两行：
 

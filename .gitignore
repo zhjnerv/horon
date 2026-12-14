@@ -33,3 +33,9 @@ backend/tag_plugins/*
 .horon-local/
 
 node_modules/
+!.agents/skills/horon-memory-audit/
+!.agents/skills/horon-memory-audit-belief-duel/
+!.agents/skills/horon-memory-audit-dead-data-purge/
+!.agents/skills/horon-memory-audit-discoverability/
+!.agents/skills/horon-memory-audit-node-decomposition/
+!.agents/skills/horon-memory-audit-pattern-extraction/
